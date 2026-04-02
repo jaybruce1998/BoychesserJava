@@ -1,0 +1,45 @@
+API\PieceType.cs: (no dependencies)
+API\Timer.cs: (no dependencies)
+Framework\Application\Core\Settings.cs: (no dependencies)
+Framework\Chess\Board\GameState.cs: (no dependencies)
+Framework\Chess\Board\PieceList.cs: (no dependencies)
+Framework\Chess\Move Generation\Magics\PrecomputedMagics.cs: (no dependencies)
+Framework\Chess\Result\GameResult.cs: (no dependencies)
+API\Piece.cs: PieceType
+
+SIMULTANEOUSLY:
+Framework\Chess\Board\Coord.cs: BoardHelper
+Framework\Chess\Helpers\BoardHelper.cs: Coord
+
+API\Square.cs: BoardHelper
+Framework\Chess\Board\PieceHelper.cs: Piece
+Framework\Chess\Move Generation\Bitboards\Bits.cs: BoardHelper
+Framework\Chess\Move Generation\Bitboards\BitBoardUtility.cs: Bits
+Framework\Chess\Move Generation\Magics\Magic.cs: PrecomputedMagics
+Framework\Chess\Move Generation\Magics\MagicHelper.cs: BitBoardUtility
+Framework\Chess\Board\Move.cs: Bits
+API\Move.cs: Square
+Framework\Chess\Helpers\MoveUtility.cs: Move
+
+SIMULTANEOUSLY:
+Framework\Chess\Board\Board.cs: FenUtility, PieceList, Zobrist
+Framework\Chess\Helpers\FenUtility.cs: Board
+Framework\Chess\Board\Zobrist.cs: Board
+
+Framework\Chess\Board\RepetitionTable.cs: Board
+Framework\Chess\Move Generation\PrecomputedMoveData.cs: Board
+
+SIMULTANEOUSLY:
+API\Board.cs: APIMoveGen, PieceList
+API\PieceList.cs: Board
+Framework\Application\Helpers\API Helpers\APIMoveGen.cs: Board
+
+API\IChessBot.cs: Board
+API\BitboardHelper.cs: BitBoardUtility
+Framework\Chess\Move Generation\MoveGenerator.cs: BitBoardUtility
+Framework\Chess\Result\Arbiter.cs: MoveGenerator
+
+I WILL TEST THESE MYSELF due to timing differences
+My Bot\MyBot.cs: BitboardHelper
+Framework\Application\Core\ConsoleChessGame.cs: Arbiter, MoveGenerator, MyBot
+Framework\Application\Core\Program.cs
